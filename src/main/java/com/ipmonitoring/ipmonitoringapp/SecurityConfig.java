@@ -5,7 +5,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
-import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -45,16 +44,25 @@ public class SecurityConfig {
         http.csrf().disable()
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
-                                "/api/auth/**", "/auth.html", "/index.html", "/status.html",
-                                "/index.css", "/script-index.js", "/script-status.js",
+                                "/api/auth/**", // Includes forgot-password and reset-password APIs
+                                "/reset-password.html", // Reset password page accessible without login
+                                "/auth.html",
+                                "/index.html",
+                                "/status.html",
+                                "/index.css",
+                                "/script-index.js",
+                                "/script-status.js",
                                 "/images/**")
                         .permitAll()
                         .anyRequest().authenticated())
                 .httpBasic();
+
         return http.build();
     }
 
-    public void configure(AuthenticationManagerBuilder auth) {
-        auth.authenticationProvider(authenticationProvider());
-    }
+    // Optional: remove this if unused
+    // @Autowired
+    // public void configure(AuthenticationManagerBuilder auth) {
+    // auth.authenticationProvider(authenticationProvider());
+    // }
 }

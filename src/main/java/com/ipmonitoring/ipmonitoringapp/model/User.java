@@ -19,6 +19,9 @@ public class User {
     @Column(nullable = false)
     private String role; // e.g., "USER" or "ADMIN"
 
+    @Column(unique = true, nullable = false)
+    private String email;
+
     // Default constructor
     public User() {
     }
@@ -50,5 +53,13 @@ public class User {
 
     public void setRole(String role) {
         this.role = role;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 }
